@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposta Comercial - Gestão de Tráfego Pago | NODDIO</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0052CC;
+            --secondary-blue: #0065FF;
+            --accent-gold: #FFB800;
+            --dark-navy: #172B4D;
+            --light-blue: #DEEBFF;
+            --success-green: #00875A;
+            --text-dark: #253858;
+            --text-medium: #505F79;
+            --text-light: #6B778C;
+            --bg-light: #F4F5F7;
+            --white: #FFFFFF;
+            --border-color: #DFE1E6;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--white);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--white);
+            padding: 60px 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.5;
+            animation: subtleMove 20s linear infinite;
+        }
+
+        @keyframes subtleMove {
+            0% { transform: translateX(0) translateY(0); }
+            100% { transform: translateX(40px) translateY(40px); }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .header .subtitle {
+            font-size: 18px;
+            opacity: 0.95;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        /* Company Badge */
+        .company-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Info Card */
+        .info-card {
+            background: var(--white);
+            padding: 35px 50px;
+            border-bottom: 1px solid var(--border-color);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            animation: slideInUp 0.8s ease 0.2s both;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .info-item label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .info-item span {
+            font-size: 15px;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        /* Content */
+        .content {
+            padding: 60px 50px;
+        }
+
+        .section {
+            margin-bottom: 60px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        .section:nth-child(1) { animation-delay: 0.3s; }
+        .section:nth-child(2) { animation-delay: 0.4s; }
+        .section:nth-child(3) { animation-delay: 0.5s; }
+        .section:nth-child(4) { animation-delay: 0.6s; }
+        .section:nth-child(5) { animation-delay: 0.7s; }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .section-number {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: var(--white);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+            box-shadow: 0 4px 12px rgba(0, 82, 204, 0.25);
+        }
+
+        .section h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 28px;
+            color: var(--dark-navy);
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .intro-text {
+            font-size: 17px;
+            line-height: 1.8;
+            color: var(--text-medium);
+            background: var(--light-blue);
+            padding: 25px 30px;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary-blue);
+        }
+
+        /* Phase Cards */
+        .phase-card {
+            background: var(--white);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 40px;
+            margin: 30px 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .phase-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--secondary-blue));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.6s ease;
+        }
+
+        .phase-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .phase-card:hover {
+            border-color: var(--primary-blue);
+            box-shadow: 0 12px 40px rgba(0, 82, 204, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .phase-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .phase-title {
+            flex: 1;
+        }
+
+        .phase-title h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 24px;
+            color: var(--dark-navy);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .phase-subtitle {
+            color: var(--text-light);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .price-tag {
+            background: linear-gradient(135deg, var(--success-green) 0%, #00A36C 100%);
+            color: var(--white);
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            box-shadow: 0 6px 20px rgba(0, 135, 90, 0.3);
+            animation: priceFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes priceFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .price-tag small {
+            font-size: 16px;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+
+        .deliverables-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 30px 0 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .deliverables-title::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: var(--accent-gold);
+            border-radius: 2px;
+        }
+
+        .deliverable-group {
+            margin: 25px 0;
+            padding: 25px;
+            background: var(--bg-light);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .deliverable-group:hover {
+            background: var(--light-blue);
+            transform: translateX(5px);
+        }
+
+        .deliverable-group h4 {
+            font-size: 18px;
+            color: var(--dark-navy);
+            margin-bottom: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .check-icon {
+            width: 28px;
+            height: 28px;
+            background: var(--primary-blue);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: 0 3px 8px rgba(0, 82, 204, 0.3);
+        }
+
+        .deliverable-group ul {
+            list-style: none;
+            padding-left: 40px;
+        }
+
+        .deliverable-group li {
+            color: var(--text-medium);
+            margin: 10px 0;
+            position: relative;
+            padding-left: 20px;
+            font-size: 15px;
+        }
+
+        .deliverable-group li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--secondary-blue);
+            font-weight: 700;
+        }
+
+        .timeline-badge {
+            display: inline-block;
+            background: var(--accent-gold);
+            color: var(--dark-navy);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+
+        /* Table */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 30px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--white);
+        }
+
+        table thead {
+            background: linear-gradient(135deg, var(--dark-navy), var(--primary-blue));
+            color: var(--white);
+        }
+
+        table th {
+            padding: 20px 25px;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 13px;
+        }
+
+        table td {
+            padding: 25px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        table tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        table tbody tr:hover {
+            background: var(--light-blue);
+        }
+
+        table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table-price {
+            font-family: 'Poppins', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--success-green);
+        }
+
+        /* Alert Box */
+        .alert-box {
+            background: #FFF4E5;
+            border: 2px solid #FFAB00;
+            border-left-width: 6px;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+            display: flex;
+            gap: 15px;
+        }
+
+        .alert-icon {
+            width: 28px;
+            height: 28px;
+            background: #FFAB00;
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .alert-content {
+            flex: 1;
+        }
+
+        .alert-content strong {
+            color: #974F0C;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .alert-content p {
+            color: #5F3808;
+            margin: 0;
+        }
+
+        /* Conditions */
+        .conditions-grid {
+            display: grid;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .condition-item {
+            background: var(--bg-light);
+            padding: 20px 25px;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary-blue);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .condition-item:hover {
+            background: var(--light-blue);
+            transform: translateX(5px);
+            border-left-width: 6px;
+        }
+
+        .condition-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-blue);
+            color: var(--white);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .condition-content strong {
+            color: var(--dark-navy);
+            display: block;
+            margin-bottom: 5px;
+            font-size: 15px;
+        }
+
+        .condition-content span {
+            color: var(--text-medium);
+            font-size: 14px;
+        }
+
+        /* Steps */
+        .steps-container {
+            background: var(--light-blue);
+            border-radius: 16px;
+            padding: 35px;
+            margin: 30px 0;
+        }
+
+        .steps-list {
+            display: grid;
+            gap: 20px;
+        }
+
+        .step-item {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .step-item:hover {
+            box-shadow: 0 6px 20px rgba(0, 82, 204, 0.15);
+            transform: translateX(10px);
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: var(--white);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 700;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(0, 82, 204, 0.3);
+        }
+
+        .step-content {
+            flex: 1;
+            font-size: 16px;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark-navy);
+            color: var(--white);
+            padding: 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--accent-gold), var(--primary-blue));
+            background-size: 200% 100%;
+            animation: gradientShift 3s linear infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 200% 0%; }
+        }
+
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .footer h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-name {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, var(--white), var(--accent-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-company {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 25px;
+        }
+
+        .footer-contact {
+            font-size: 15px;
+            opacity: 0.8;
+            margin: 8px 0;
+        }
+
+        .cta-text {
+            background: var(--bg-light);
+            color: var(--text-dark);
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 40px 0;
+            font-style: italic;
+            border-left: 4px solid var(--accent-gold);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                padding: 40px 30px;
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+
+            .content {
+                padding: 40px 30px;
+            }
+
+            .info-card {
+                padding: 25px 30px;
+                grid-template-columns: 1fr;
+            }
+
+            .section h2 {
+                font-size: 22px;
+            }
+
+            .phase-card {
+                padding: 25px;
+            }
+
+            .phase-header {
+                flex-direction: column;
+            }
+
+            .price-tag {
+                font-size: 24px;
+                padding: 12px 25px;
+            }
+
+            .footer {
+                padding: 40px 30px;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .phase-card, .step-item {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <h1>Proposta Comercial</h1>
+                <div class="subtitle">Gestão de Tráfego Pago</div>
+                <div class="company-badge">NODDIO - Inteligência de Negócios</div>
+            </div>
+        </div>
+
+        <!-- Info Card -->
+        <div class="info-card">
+            <div class="info-item">
+                <label>Cliente</label>
+                <span>CESST - Medicina e Segurança do Trabalho</span>
+            </div>
+            <div class="info-item">
+                <label>Data da Proposta</label>
+                <span>19 de Janeiro de 2026</span>
+            </div>
+            <div class="info-item">
+                <label>Validade</label>
+                <span>15 dias</span>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- Apresentação -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-number">01</div>
+                    <h2>Apresentação</h2>
+                </div>
+                <div class="intro-text">
+                    Apresentamos nossa proposta de gestão de tráfego pago, desenvolvida para <strong>maximizar a conversão</strong> e o <strong>retorno sobre investimento</strong> em anúncios digitais da <strong>CESST - Medicina e Segurança do Trabalho</strong>. Nossa abordagem combina estratégia, criatividade e análise de dados para entregar resultados mensuráveis.
+                </div>
+            </div>
+
+            <!-- Escopo do Projeto -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-number">02</div>
+                    <h2>Escopo do Projeto</h2>
+                </div>
+
+                <!-- Fase 1 -->
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <div class="phase-title">
+                            <h3>Fase 1: Setup e Estruturação</h3>
+                            <div class="phase-subtitle">Investimento Único</div>
+                        </div>
+                        <div class="price-tag">R$ 2.500</div>
+                    </div>
+
+                    <div class="deliverables-title">Entregáveis</div>
+
+                    <div class="deliverable-group">
+                        <h4>
+                            <span class="check-icon">✓</span>
+                            Configuração Completa do Facebook Ads
+                        </h4>
+                        <ul>
+                            <li>Criação e otimização do Gerenciador de Negócios</li>
+                            <li>Configuração de pixel de conversão</li>
+                            <li>Estruturação de campanhas por objetivo</li>
+                            <li>Configuração de públicos e segmentações</li>
+                        </ul>
+                    </div>
+
+                    <div class="deliverable-group">
+                        <h4>
+                            <span class="check-icon">✓</span>
+                            Configuração Completa do Google Ads
+                        </h4>
+                        <ul>
+                            <li>Criação e estruturação da conta</li>
+                            <li>Configuração de conversões e acompanhamento</li>
+                            <li>Pesquisa e seleção de palavras-chave</li>
+                            <li>Estruturação de campanhas de pesquisa e display</li>
+                        </ul>
+                    </div>
+
+                    <div class="deliverable-group">
+                        <h4>
+                            <span class="check-icon">✓</span>
+                            12 Criativos Profissionais
+                        </h4>
+                        <ul>
+                            <li>Desenvolvimento de 12 peças criativas (imagens/vídeos)</li>
+                            <li>Copywriting persuasivo para cada criativo</li>
+                            <li>Variações A/B para teste de performance</li>
+                            <li>Adequação aos formatos de cada plataforma</li>
+                        </ul>
+                    </div>
+
+                    <div class="deliverable-group">
+                        <h4>
+                            <span class="check-icon">✓</span>
+                            Landing Page de Alta Conversão
+                        </h4>
+                        <ul>
+                            <li>Desenvolvimento de página 100% otimizada para conversão</li>
+                            <li>Design responsivo (mobile e desktop)</li>
+                            <li>Integração com pixels de rastreamento</li>
+                            <li>Formulários otimizados</li>
+                            <li>Testes de velocidade e performance</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-badge">📅 Prazo de entrega: 15 dias úteis</div>
+                </div>
+
+                <!-- Fase 2 -->
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <div class="phase-title">
+                            <h3>Fase 2: Gestão e Otimização Mensal</h3>
+                            <div class="phase-subtitle">Início após conclusão do setup</div>
+                        </div>
+                        <div class="price-tag">R$ 950<small>/mês</small></div>
+                    </div>
+
+                    <div class="deliverables-title">Serviços Inclusos</div>
+
+                    <div class="deliverable-group">
+                        <h4>
+                            <span class="check-icon">✓</span>
+                            Gestão de Campanhas
+                        </h4>
+                        <ul>
+                            <li>Monitoramento diário das campanhas</li>
+                            <li>Otimização de lances e orçamentos</li>
+                            <li>Ajustes de segmentação e públicos</li>
+                            <li>Análise de performance e métricas</li>
+                        </ul>
+                    </div>
+
+                    <div class="deliverable-group">
+                        <h4>
+                            <span class="check-icon">✓</span>
+                            Manutenção da Landing Page
+                        </h4>
+                        <ul>
+                            <li>Atualizações de conteúdo</li>
+                            <li>Otimizações de conversão</li>
+                            <li>Correções e ajustes técnicos</li>
+                            <li>Testes A/B contínuos</li>
+                        </ul>
+                    </div>
+
+                    <div class="deliverable-group">
+                        <h4>
+                            <span class="check-icon">✓</span>
+                            Relatórios e Análises
+                        </h4>
+                        <ul>
+                            <li>Relatório mensal de resultados</li>
+                            <li>Análise de ROI e métricas-chave</li>
+                            <li>Recomendações estratégicas</li>
+                            <li>Reunião de alinhamento mensal</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Investimento Total -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-number">03</div>
+                    <h2>Investimento Total</h2>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Fase</th>
+                                <th>Descrição</th>
+                                <th>Valor</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Setup Inicial</strong></td>
+                                <td>Configuração completa + 12 criativos + Landing Page</td>
+                                <td><span class="table-price">R$ 2.500,00</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Gestão Mensal</strong></td>
+                                <td>A partir do 2º mês</td>
+                                <td><span class="table-price">R$ 950,00/mês</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="alert-box">
+                    <div class="alert-icon">!</div>
+                    <div class="alert-content">
+                        <strong>Importante:</strong>
+                        <p>Os valores apresentados não incluem o investimento em mídia paga (budget de anúncios nas plataformas Facebook Ads e Google Ads).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Condições Comerciais -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-number">04</div>
+                    <h2>Condições Comerciais</h2>
+                </div>
+
+                <div class="conditions-grid">
+                    <div class="condition-item">
+                        <div class="condition-icon">💳</div>
+                        <div class="condition-content">
+                            <strong>Forma de Pagamento (Setup)</strong>
+                            <span>[Definir - ex: 50% antecipado + 50% na entrega]</span>
+                        </div>
+                    </div>
+
+                    <div class="condition-item">
+                        <div class="condition-icon">📅</div>
+                        <div class="condition-content">
+                            <strong>Forma de Pagamento (Mensal)</strong>
+                            <span>Pagamento até o dia 05 de cada mês via PIX ou transferência bancária</span>
+                        </div>
+                    </div>
+
+                    <div class="condition-item">
+                        <div class="condition-icon">⏱️</div>
+                        <div class="condition-content">
+                            <strong>Validade da Proposta</strong>
+                            <span>Esta proposta é válida por 15 dias a partir da data de emissão</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Próximos Passos -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-number">05</div>
+                    <h2>Próximos Passos</h2>
+                </div>
+
+                <div class="steps-container">
+                    <div class="steps-list">
+                        <div class="step-item">
+                            <div class="step-number">1</div>
+                            <div class="step-content">Aprovação da proposta pelo cliente</div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">2</div>
+                            <div class="step-content">Assinatura do contrato de prestação de serviços</div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">3</div>
+                            <div class="step-content">Kickoff do projeto e alinhamento de expectativas</div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">4</div>
+                            <div class="step-content">Início do desenvolvimento e configuração</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cta-text">
+                    Estamos à disposição para esclarecer quaisquer dúvidas e ajustar a proposta conforme suas necessidades específicas.
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-content">
+                <h3>Atenciosamente</h3>
+                <div class="footer-name">Lukas Lima</div>
+                <div class="footer-company">NODDIO - Inteligência de Negócios</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scroll reveal
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Add subtle parallax effect to cards
+        document.addEventListener('mousemove', (e) => {
+            const cards = document.querySelectorAll('.phase-card');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            cards.forEach((card, index) => {
+                const moveX = (x - 0.5) * (index + 1) * 2;
+                const moveY = (y - 0.5) * (index + 1) * 2;
+                card.style.transform = `translateY(${moveY}px) translateX(${moveX}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
